@@ -82,7 +82,7 @@ Sin paso de build: copia `node_modules` + source TS (`apps/web/lib`, `apps/web/w
 
 ## 4. Variables de entorno en producción
 
-Runtime env de `cliniq-web` (el worker usa las **mismas** menos `NEXT_PUBLIC_*`/`CLERK_*`): ver la lista completa comentada en [`.env.example`](../.env.example) y la sección "Env vars del stack" de [`CLAUDE.md`](../CLAUDE.md). Puntos clave:
+Runtime env de `cliniq-web` (el worker usa las **mismas** menos `NEXT_PUBLIC_*`/`CLERK_*`): ver la lista completa comentada en [`.env.example`](../.env.example) y la sección "Env vars del stack" de [`docs/claude/infra.md`](claude/infra.md). Puntos clave:
 
 - `DATABASE_URL` / `REDIS_URL` / `S3_ENDPOINT` apuntan a los **hostnames internos** de Dokploy, no a localhost ni URLs públicas.
 - `S3_PUBLIC_BASE_URL=https://s3.futuradigital.es` es la URL pública que el inbox usa para renderizar media.
@@ -102,7 +102,7 @@ La guía paso a paso completa (crear project en Dokploy, Postgres, Redis, MinIO 
 6. **cliniq-worker** (Application Git, `Dockerfile.worker`, mismas env sin `NEXT_PUBLIC_*`).
 7. **Webhooks externos**: apuntar Clerk, Retell, Twilio (WhatsApp/Voice), Meta Cloud y Zadarma (manual en su cabinet) al dominio nuevo.
 
-También se puede administrar por la **API de Dokploy** (`https://<dokploy>/api/...`, header `x-api-key`); endpoints útiles listados en `CLAUDE.md`.
+También se puede administrar por la **API de Dokploy** (`https://<dokploy>/api/...`, header `x-api-key`); endpoints útiles listados en [`docs/claude/infra.md`](claude/infra.md).
 
 ## 6. Migraciones de base de datos en producción
 
